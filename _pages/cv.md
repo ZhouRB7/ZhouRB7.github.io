@@ -47,6 +47,7 @@ Publications
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
   
+{% comment %}
 Talks
 ======
   <ul>{% for post in site.talks reversed %}
@@ -59,6 +60,8 @@ Teaching
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
   
+{% endcomment %}
+
 Service and leadership
 ======
 * Currently signed in to 43 different slack teams
