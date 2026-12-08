@@ -6,7 +6,7 @@ redirect_from:
   - /about/
   - /about.html
 ---
-I am a first-year Ph.D. student in the [Laboratory of Advanced Networking and Data Science (LANDS)](https://cs.nju.edu.cn/lands/index.htm) at the [School of Computer Science, Nanjing University](https://cs.nju.edu.cn/). I am supervised by Professor [Guihai Chen](https://cs.nju.edu.cn/gchen/) & Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) and co-advised by Assistant Professor [Meng Li](https://njulimn.github.io/index.html).
+I am a first-year Ph.D. student in the [LANDS](https://cs.nju.edu.cn/lands/index.htm) at the [School of Computer Science, Nanjing University](https://cs.nju.edu.cn/), supervised by Professor [Guihai Chen](https://cs.nju.edu.cn/gchen/) & Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) and co-advised by Assistant Professor [Meng Li](https://njulimn.github.io/index.html).
 
 My research lies at the intersection of affective computing, on-device intelligence systems, and large multimodal models for sensing. I have also worked on [learned indexes]({{ '/publication/nali' | relative_url }}).
 
