@@ -11,10 +11,10 @@ redirect_from:
 
 Education
 ======
-* Ph.D in Version Control Theory, GitHub University, 2018 (expected)
-* M.S. in Jekyll, GitHub University, 2014
-* B.S. in GitHub, GitHub University, 2012
+* Ph.D., School of Computer Science, Nanjing University, September 2026 – present
+* B.S., School of Intelligence Science and Technology, Nanjing University, September 2022 – June 2026
 
+{% comment %}
 Work experience
 ======
 * Spring 2024: Academic Pages Collaborator
@@ -32,14 +32,11 @@ Work experience
   * Duties included: Tagging issues
   * Supervisor: Professor Git
   
-Skills
+{% endcomment %}
+
+Research Interests
 ======
-* Skill 1
-* Skill 2
-  * Sub-skill 2.1
-  * Sub-skill 2.2
-  * Sub-skill 2.3
-* Skill 3
+* On-device intelligence systems
 
 Publications
 ======
@@ -64,4 +61,4 @@ Teaching
 
 Service and leadership
 ======
-* Currently signed in to 43 different slack teams
+* Served on Nanjing University’s Hunan admissions team for four consecutive years as an undergraduate.

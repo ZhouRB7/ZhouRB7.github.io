@@ -1,4 +1,5 @@
 {% assign cv = site.data.cv %}
+{% assign author = site.author %}
 
 <style>
   .archive {
@@ -7,7 +8,7 @@
     float: none;
     padding-right: 0;
   }
-  
+
   @media (min-width: 80em) {
     .archive {
       width: 70%;
@@ -16,58 +17,42 @@
 </style>
 
 <div class="cv-container">
-  <!-- Basic Information -->
   <div class="cv-section cv-header">
-    <h1>{{ cv.basics.name }}</h1>
-    {% if cv.basics.label %}
-    <h2>{{ cv.basics.label }}</h2>
-    {% endif %}
-    
+    <h1>{{ author.name }}</h1>
+    <p>{{ author.bio }}</p>
     <div class="cv-contact">
-      {% if cv.basics.email %}
       <div class="cv-contact-item">
-        <i class="fas fa-envelope"></i> {{ cv.basics.email }}
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <a href="mailto:{{ author.email }}">{{ author.email }}</a>
       </div>
-      {% endif %}
-      
-      {% if cv.basics.phone %}
       <div class="cv-contact-item">
-        <i class="fas fa-phone"></i> {{ cv.basics.phone }}
+        <i class="fas fa-globe" aria-hidden="true"></i>
+        <a href="{{ '/' | relative_url }}">{{ site.url }}</a>
       </div>
-      {% endif %}
-      
-      {% if cv.basics.website %}
       <div class="cv-contact-item">
-        <i class="fas fa-globe"></i> <a href="{{ cv.basics.website }}" target="_blank">{{ cv.basics.website }}</a>
+        <i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ author.location }}
       </div>
-      {% endif %}
-      
-      {% if cv.basics.location.city %}
-      <div class="cv-contact-item">
-        <i class="fas fa-map-marker-alt"></i> {{ cv.basics.location.city }}{% if cv.basics.location.region %}, {{ cv.basics.location.region }}{% endif %}{% if cv.basics.location.countryCode %}, {{ cv.basics.location.countryCode }}{% endif %}
-      </div>
-      {% endif %}
     </div>
-    
-    {% if cv.basics.profiles.size > 0 %}
+
     <div class="cv-profiles">
-      {% for profile in cv.basics.profiles %}
-      <a href="{{ profile.url }}" target="_blank" class="cv-profile-link">
-        <i class="fab fa-{{ profile.network | downcase }}"></i> {{ profile.network }}
+      {% if author.googlescholar %}
+      <a href="{{ author.googlescholar }}" class="cv-profile-link">
+        <i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar
       </a>
-      {% endfor %}
+      {% endif %}
+      {% if author.orcid %}
+      <a href="{{ author.orcid }}" class="cv-profile-link">
+        <i class="ai ai-orcid" aria-hidden="true"></i> ORCID
+      </a>
+      {% endif %}
+      {% if author.github %}
+      <a href="https://github.com/{{ author.github }}" class="cv-profile-link">
+        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+      </a>
+      {% endif %}
     </div>
-    {% endif %}
   </div>
-  
-  {% if cv.basics.summary %}
-  <!-- Summary -->
-  <div class="cv-section">
-    <h2>Summary</h2>
-    <p>{{ cv.basics.summary }}</p>
-  </div>
-  {% endif %}
-  
+
   {% if cv.education.size > 0 %}
   <!-- Education -->
   <div class="cv-section">
@@ -77,7 +62,7 @@
       <li class="cv-item">
         <div class="cv-item-header">
           <div class="cv-item-title">{{ education.area }}</div>
-          <div class="cv-item-date">{{ education.endDate }}</div>
+          <div class="cv-item-date">{% if education.startDate and education.startDate != empty %}{{ education.startDate }} – {% endif %}{{ education.endDate }}</div>
         </div>
         <div class="cv-item-content">
           <div class="cv-item-subtitle">{{ education.institution }}</div>
@@ -145,34 +130,35 @@
   </div>
   {% endif %}
   
-  {% if cv.publications.size > 0 %}
-  <!-- Publications -->
-  <div class="cv-section">
+  {% if cv.interests.size > 0 %}
+  <section class="cv-section">
+    <h2>Research Interests</h2>
+    <ul class="cv-list">
+      {% for interest in cv.interests %}
+      <li class="cv-item">{{ interest.name }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if site.publications.size > 0 %}
+  <section class="cv-section">
     <h2>Publications</h2>
     <ul class="cv-list">
-      {% for publication in cv.publications %}
+      {% for publication in site.publications reversed %}
       <li class="cv-item">
         <div class="cv-item-header">
-          <div class="cv-item-title">{{ publication.name }}</div>
-          <div class="cv-item-date">{{ publication.releaseDate | slice: 0, 4 }}</div>
-        </div>
-        <div class="cv-item-content">
-          <div class="cv-item-subtitle">{{ publication.publisher }}</div>
-          {% if publication.summary %}
-          <div class="cv-item-detail">{{ publication.summary }}</div>
-          {% endif %}
-          {% if publication.website %}
-          <div class="cv-item-detail">
-            <a href="{{ publication.website }}" target="_blank">View Publication</a>
+          <div class="cv-item-title">
+            <a href="{{ publication.url | relative_url }}">{{ publication.title }}</a>
           </div>
-          {% endif %}
         </div>
+        <div class="cv-item-content">{{ publication.citation }}</div>
       </li>
       {% endfor %}
     </ul>
-  </div>
+  </section>
   {% endif %}
-  
+
   {% comment %}
   {% if cv.presentations.size > 0 %}
   <!-- Presentations/Talks -->
@@ -273,25 +259,6 @@
   </div>
   {% endif %}
   
-  {% if cv.interests.size > 0 %}
-  <!-- Interests -->
-  <div class="cv-section">
-    <h2>Interests</h2>
-    <ul class="cv-list">
-      {% for interest in cv.interests %}
-      <li class="cv-item">
-        <div class="cv-item-content">
-          <div class="cv-item-title">{{ interest.name }}</div>
-          {% if interest.keywords.size > 0 %}
-          <div class="cv-item-detail">{{ interest.keywords | join: ", " }}</div>
-          {% endif %}
-        </div>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-  {% endif %}
-  
   {% if cv.references.size > 0 %}
   <!-- References -->
   <div class="cv-section">
@@ -309,5 +276,15 @@
       {% endfor %}
     </ul>
   </div>
+  {% endif %}
+  {% if cv.service.size > 0 %}
+  <section class="cv-section">
+    <h2>Service and Leadership</h2>
+    <ul class="cv-list">
+      {% for entry in cv.service %}
+      <li class="cv-item">{{ entry }}</li>
+      {% endfor %}
+    </ul>
+  </section>
   {% endif %}
 </div>
