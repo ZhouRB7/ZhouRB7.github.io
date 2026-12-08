@@ -167,7 +167,7 @@
             <a href="{{ publication.url | relative_url }}">{{ publication.title }}</a>
           </div>
         </div>
-        <div class="cv-item-content">{{ publication.citation }}</div>
+        <div class="cv-item-content">{% include publication-reference.html paper=publication %}</div>
       </li>
       {% endfor %}
     </ul>

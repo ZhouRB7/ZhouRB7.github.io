@@ -1,0 +1,12 @@
+{% assign paper = include.paper %}
+{% if paper.publication_authors %}
+  {{ paper.publication_authors }}
+  {% if include.full_citation %}({{ paper.date | date: "%Y" }}). “{{ paper.title }}.”{% endif %}
+  <br><i>{{ paper.venue }}</i>{% if paper.proceedings_details %}, {{ paper.proceedings_details }}{% endif %}
+  {% if paper.contribution_note %}<br><small><sup>*</sup> {{ paper.contribution_note }}</small>{% endif %}
+  {% if paper.paperurl %}<br><a href="{{ paper.paperurl }}">Publisher DOI</a>{% endif %}
+  {% if paper.program_url %}<br><a href="{{ paper.program_url }}">Conference poster program</a>{% endif %}
+  {% if paper.manuscript_doi %}<br>Manuscript DOI <code>{{ paper.manuscript_doi }}</code>{% endif %}
+{% else %}
+  {{ paper.citation }}
+{% endif %}
