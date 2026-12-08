@@ -7,12 +7,13 @@
       "startDate": "2026.9",
       "endDate": "present",
       "details": [
-        "I am a member of the [Laboratory of Advanced Networking and Data Science (LANDS)](https://cs.nju.edu.cn/lands/index.htm), supervised by Professor [Guihai Chen](https://cs.nju.edu.cn/gchen/) and co-advised by Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) & Assistant Professor [Meng Li](https://njulimn.github.io/index.html)."
+        "I am a member of the [Laboratory of Advanced Networking and Data Science (LANDS)](https://cs.nju.edu.cn/lands/index.htm), supervised by Professor [Guihai Chen](https://cs.nju.edu.cn/gchen/) & Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) and co-advised by Assistant Professor [Meng Li](https://njulimn.github.io/index.html)."
       ]
     },
     {
       "area": "B.CS.",
-      "institution": "[School of Intelligence Science and Technology, Nanjing University](https://is.nju.edu.cn/main.htm)",
+      "institutionSeparator": " in ",
+      "institution": "School of Intelligence Science and Technology, Nanjing University",
       "startDate": "2022.9",
       "endDate": "2026.6"
     }
