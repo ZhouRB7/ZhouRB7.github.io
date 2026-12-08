@@ -107,6 +107,17 @@
   }
 }
 
+.publication-figure {
+  display: block;
+
+  img {
+    display: block;
+    margin-bottom: 0.5rem;
+    background-color: #fff;
+    cursor: zoom-in;
+  }
+}
+
 #contact {
   scroll-margin-top: $masthead-height;
 }

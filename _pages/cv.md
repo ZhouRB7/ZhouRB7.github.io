@@ -15,8 +15,8 @@ redirect_from:
 Education
 ------
 * Ph.D. in School of Computer Science, Nanjing University, 2026.9 – present
-  * I am a member of [LANDS](https://cs.nju.edu.cn/lands/index.htm), supervised by Professor [Guihai Chen](https://cs.nju.edu.cn/gchen/) and co-advised by Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) & Assistant Professor [Meng Li](https://njulimn.github.io/index.html).
-* B.CS. in Intelligence Science, [School of Intelligence Science and Technology, Nanjing University](https://is.nju.edu.cn/main.htm), 2022.9 – 2026.6
+  * I am a member of the [Laboratory of Advanced Networking and Data Science (LANDS)](https://cs.nju.edu.cn/lands/index.htm), supervised by Professor [Guihai Chen](https://cs.nju.edu.cn/gchen/) and co-advised by Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) & Assistant Professor [Meng Li](https://njulimn.github.io/index.html).
+* B.CS., [School of Intelligence Science and Technology, Nanjing University](https://is.nju.edu.cn/main.htm), 2022.9 – 2026.6
 
 {% comment %}
 Work experience
