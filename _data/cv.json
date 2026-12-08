@@ -4,17 +4,31 @@
       "area": "Ph.D.",
       "institution": "School of Computer Science, Nanjing University",
       "startDate": "September 2026",
-      "endDate": "present"
+      "endDate": "present",
+      "details": [
+        "I am a member of [LANDS](https://cs.nju.edu.cn/lands/index.htm), supervised by Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) and co-advised by Assistant Professor [Meng Li](https://njulimn.github.io/index.html)."
+      ]
     },
     {
-      "area": "B.S.",
-      "institution": "School of Intelligence Science and Technology, Nanjing University",
+      "area": "B.Eng. in Intelligent Science",
+      "institution": "[School of Intelligence Science and Technology](https://is.nju.edu.cn/main.htm), Nanjing University",
       "startDate": "September 2022",
       "endDate": "June 2026"
     }
   ],
   "interests": [
-    { "name": "On-device intelligence systems" }
+    {
+      "name": "Affective computing"
+    },
+    {
+      "name": "On-device intelligence systems"
+    },
+    {
+      "name": "Large multimodal models for sensing"
+    }
+  ],
+  "previousResearch": [
+    "Learned indexes for in-memory databases"
   ],
   "service": [
     "Served on Nanjing University’s Hunan admissions team for four consecutive years as an undergraduate."

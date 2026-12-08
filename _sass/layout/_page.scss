@@ -107,6 +107,23 @@
   }
 }
 
+.home-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em 3em;
+
+  h3 { margin-top: 0; }
+  address { font-style: normal; }
+
+  .wechat-qr {
+    display: block;
+    width: 260px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 60%;
+  }
+}
+
 .page__hero {
   position: relative;
   margin-bottom: 2em;

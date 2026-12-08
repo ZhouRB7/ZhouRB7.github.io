@@ -6,4 +6,29 @@ redirect_from:
   - /about/
   - /about.html
 ---
-I am a first-year Ph.D. student in the [School of Computer Science](https://cs.nju.edu.cn/) at [Nanjing University](https://www.nju.edu.cn/), advised by Professor Haipeng Dai. My research focuses on on-device intelligence systems. I received my B.S. from Nanjing University's [School of Intelligence Science and Technology](https://is.nju.edu.cn/main.htm) in June 2026.
+I am a first-year Ph.D. student in the [Laboratory of Advanced Networking and Data Science (LANDS)](https://cs.nju.edu.cn/lands/index.htm) at [Nanjing University](https://www.nju.edu.cn/). I am supervised by Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) and co-advised by Assistant Professor [Meng Li](https://njulimn.github.io/index.html).
+
+My research lies at the intersection of affective computing, on-device intelligence systems, and large multimodal models for sensing. I have also worked on [learned indexes]({{ '/publication/nali' | relative_url }}).
+
+I received my B.Eng. in Intelligent Science from the [School of Intelligence Science and Technology](https://is.nju.edu.cn/main.htm) at Nanjing University in June 2026.
+
+## Contact
+{: #contact}
+
+<div class="home-contact">
+  <div>
+    <h3>Office address</h3>
+    <address>
+      Room 624, School of Computer Science<br>
+      Nanjing University<br>
+      163 Xianlin Avenue, Qixia District<br>
+      Nanjing, China
+    </address>
+  </div>
+  <div>
+    <h3>WeChat</h3>
+    <a href="{{ '/images/wechat.jpg' | relative_url }}">
+      <img class="wechat-qr" src="{{ '/images/wechat.jpg' | relative_url }}" alt="Scan to add Ribben on WeChat, or open the full-size QR code.">
+    </a>
+  </div>
+</div>

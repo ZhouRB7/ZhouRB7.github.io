@@ -189,6 +189,9 @@ def parse_education(education_text):
                 "gpa": gpa,
                 "courses": []
             })
+            details = re.findall(r'^ {2,}[-*]\s+(.+)$', entry, re.MULTILINE)
+            if details:
+                education_entries[-1]["details"] = details
     
     return education_entries
 
@@ -376,6 +379,7 @@ def create_cv_json(md_file, config_file, repo_root, output_file):
     # Parse the markdown CV
     sections = parse_markdown_cv(md_file)
     research_interests = re.findall(r'^[-*]\s+(.+)$', sections.get('Research Interests', ''), re.MULTILINE)
+    previous_research = re.findall(r'^[-*]\s+(.+)$', sections.get('Previous Research', ''), re.MULTILINE)
     service = re.findall(r'^[-*]\s+(.+)$', sections.get('Service and leadership', ''), re.MULTILINE)
     
     # Parse config file
@@ -392,6 +396,7 @@ def create_cv_json(md_file, config_file, repo_root, output_file):
         "skills": parse_skills(sections.get('Skills', '')),
         "languages": [],
         "interests": [{"name": interest} for interest in research_interests],
+        "previousResearch": previous_research,
         "service": service,
         "references": []
     }
