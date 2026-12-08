@@ -107,18 +107,24 @@
   }
 }
 
-.home-contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5em 3em;
+#contact {
+  scroll-margin-top: $masthead-height;
+}
 
+.home-contact {
   h3 { margin-top: 0; }
   address { font-style: normal; }
-  #wechat-open { display: inline-block; vertical-align: top; }
+  > div + div { margin-top: 1.5em; }
+
+  #wechat-open {
+    display: block;
+    width: 296px;
+    max-width: 100%;
+  }
 
   .wechat-qr {
     display: block;
-    width: 144px;
+    width: 100%;
     height: auto;
     cursor: zoom-in;
   }
@@ -127,13 +133,20 @@
 .contact-illustration {
   display: block;
   margin-top: 1.5em;
-  width: 296px;
+  width: 240px;
   max-width: 100%;
   height: auto;
 }
 
 html:has(#wechat-preview[open]) {
   overflow: hidden;
+}
+
+#wechat-preview,
+#wechat-preview img {
+  max-width: 96vw;
+  max-height: 92vh;
+  max-height: 92dvh;
 }
 
 #wechat-preview {
@@ -157,9 +170,6 @@ html:has(#wechat-preview[open]) {
     display: block;
     width: auto;
     height: auto;
-    max-width: 90vw;
-    max-height: 88vh;
-    max-height: 88dvh;
   }
 
   span {
