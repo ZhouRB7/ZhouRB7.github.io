@@ -10,11 +10,13 @@ redirect_from:
 
 {% include base_path %}
 
+<div class="cv-content" markdown="1">
+
 Education
-======
-* Ph.D., School of Computer Science, Nanjing University, September 2026 – present
+------
+* Ph.D., School of Computer Science, Nanjing University, 2026.9 – present
   * I am a member of [LANDS](https://cs.nju.edu.cn/lands/index.htm), supervised by Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) and co-advised by Assistant Professor [Meng Li](https://njulimn.github.io/index.html).
-* B.Eng. in Intelligent Science, [School of Intelligence Science and Technology](https://is.nju.edu.cn/main.htm), Nanjing University, September 2022 – June 2026
+* B.Eng. in Intelligent Science, [School of Intelligence Science and Technology, Nanjing University](https://is.nju.edu.cn/main.htm), 2022.9 – 2026.6
 
 {% comment %}
 Work experience
@@ -37,17 +39,17 @@ Work experience
 {% endcomment %}
 
 Research Interests
-======
+------
 * Affective computing
 * On-device intelligence systems
 * Large multimodal models for sensing
 
 Previous Research
-======
+------
 * Learned indexes for in-memory databases
 
 Publications
-======
+------
   <ul>{% for post in site.publications reversed %}
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
@@ -68,9 +70,11 @@ Teaching
 {% endcomment %}
 
 Service and leadership
-======
+------
 * Served on Nanjing University’s Hunan admissions team for four consecutive years as an undergraduate.
 
 Contact
-======
+------
 [Office address and WeChat]({{ '/' | relative_url }}#contact)
+
+</div>

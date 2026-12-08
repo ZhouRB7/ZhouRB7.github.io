@@ -188,7 +188,7 @@
 }
 .sidebar .author__name {
   font-family: $sans-serif;
-  font-size: $type-size-5;
+  font-size: 1.5rem;
 }
 
 .sidebar .author__desktop {
@@ -212,6 +212,10 @@
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   font-style: italic;
   line-height: 1.45;
+}
+
+.sidebar .author__bio {
+  font-size: 1.0625rem;
 }
 
 .author__bio {
@@ -244,6 +248,8 @@
 
   button {
     margin-bottom: 0;
+    font-size: 1rem;
+    min-height: 44px;
 
     @include breakpoint($large) {
       display: none;
@@ -310,7 +316,8 @@
   }
 
   li {
-    white-space: nowrap;
+    font-size: 1rem;
+    overflow-wrap: break-word;
   }
 
   a {
@@ -326,5 +333,23 @@
     &:hover {
       text-decoration: underline;
     }
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar [itemtype="http://schema.org/Person"] {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 0.5rem 15px;
+  }
+
+  .author__avatar { grid-row: span 2; }
+  .author__content { padding: 0; }
+  .author__urls-wrapper { justify-self: start; }
+  .author__urls {
+    right: auto;
+    left: 0;
+    width: max-content;
+    max-width: calc(100vw - 8rem);
   }
 }

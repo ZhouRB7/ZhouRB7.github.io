@@ -35,7 +35,7 @@ def parse_markdown_cv(md_file):
     section_content = []
     
     for line in content.split('\n'):
-        if re.match(r'^=+$', line):
+        if re.fullmatch(r'(?:=+|-+)', line):
             continue
         
         section_match = re.match(r'^([A-Za-z\s]+)$', line.strip())
@@ -159,6 +159,17 @@ def extract_author_info(config):
     
     return author_info
 
+def format_education_date(value):
+    """Convert full and abbreviated month names or padded numeric months to YYYY.M."""
+    for pattern in ('%B %Y', '%b %Y', '%Y.%m'):
+        try:
+            parsed = datetime.strptime(value, pattern)
+        except ValueError:
+            continue
+        return f"{parsed.year}.{parsed.month}"
+    return value
+
+
 def parse_education(education_text):
     """Parse education section from markdown."""
     education_entries = []
@@ -166,7 +177,7 @@ def parse_education(education_text):
     # Extract education entries
     entries = re.findall(r'\* (.*?)(?=\n\*|\Z)', education_text, re.DOTALL)
     
-    date_pattern = r'(?:[A-Za-z]+\s+)?\d{4}'
+    date_pattern = r'(?:[A-Za-z]+\s+)?\d{4}(?:\.\d{1,2})?'
     education_pattern = re.compile(
         rf'([^,]+),\s*(.+?),\s*(?:({date_pattern})\s*[-–—]\s*)?'
         rf'({date_pattern}|present)\b(.*)', re.IGNORECASE
@@ -184,8 +195,8 @@ def parse_education(education_text):
                 "institution": institution.strip(),
                 "area": degree.strip(),
                 "studyType": "",
-                "startDate": start_date or "",
-                "endDate": end_date,
+                "startDate": format_education_date(start_date or ""),
+                "endDate": format_education_date(end_date),
                 "gpa": gpa,
                 "courses": []
             })

@@ -10,7 +10,7 @@ I am a first-year Ph.D. student in the [Laboratory of Advanced Networking and Da
 
 My research lies at the intersection of affective computing, on-device intelligence systems, and large multimodal models for sensing. I have also worked on [learned indexes]({{ '/publication/nali' | relative_url }}).
 
-I received my B.Eng. in Intelligent Science from the [School of Intelligence Science and Technology](https://is.nju.edu.cn/main.htm) at Nanjing University in June 2026.
+I received my B.Eng. in Intelligent Science from the [School of Intelligence Science and Technology, Nanjing University](https://is.nju.edu.cn/main.htm) in 2026.6.
 
 ## Contact
 {: #contact}
