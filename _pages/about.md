@@ -32,3 +32,5 @@ I received my B.Eng. in Intelligent Science from the [School of Intelligence Sci
     </a>
   </div>
 </div>
+
+<img class="contact-illustration" src="{{ '/images/contact-illustration.png' | relative_url }}" width="1768" height="1268" loading="lazy" alt="A white-haired, blindfolded character says, “There is no curse more twisted than love.”">

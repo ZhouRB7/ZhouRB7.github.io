@@ -23,10 +23,10 @@ repository               : "ZhouRB7/ZhouRB7.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.jpg"
+  avatar           : "ribben-avatar.jpg"
   name             : "Ruiben Zhou"
   name_zh          : "周锐奔"
-  bio              : "Freshman"
+  bio              : "Amid discord, we will find tranquility."
   location         : "Nanjing, Jiangsu, China"
   employer         : "Nanjing University"
   uri              : # URL
