@@ -179,13 +179,14 @@ def parse_education(education_text):
     
     date_pattern = r'(?:[A-Za-z]+\s+)?\d{4}(?:\.\d{1,2})?'
     education_pattern = re.compile(
-        rf'([^,]+),\s*(.+?),\s*(?:({date_pattern})\s*[-–—]\s*)?'
+        r'([^,]+?)(,\s*|\s+in\s+(?=\[?(?:School|College) of\b))'
+        rf'(.+?),\s*(?:({date_pattern})\s*[-–—]\s*)?'
         rf'({date_pattern}|present)\b(.*)', re.IGNORECASE
     )
     for entry in entries:
         match = education_pattern.match(entry.strip())
         if match:
-            degree, institution, start_date, end_date, additional = match.groups()
+            degree, separator, institution, start_date, end_date, additional = match.groups()
             
             # Extract GPA if available
             gpa_match = re.search(r'GPA: ([\d\.]+)', additional)
@@ -200,6 +201,8 @@ def parse_education(education_text):
                 "gpa": gpa,
                 "courses": []
             })
+            if separator.strip().lower() == 'in':
+                education_entries[-1]['institutionSeparator'] = ' in '
             details = re.findall(r'^ {2,}[-*]\s+(.+)$', entry, re.MULTILINE)
             if details:
                 education_entries[-1]["details"] = details

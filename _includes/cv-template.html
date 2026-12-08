@@ -62,11 +62,12 @@
       {% for education in cv.education %}
       <li class="cv-item">
         <div class="cv-item-header">
-          <div class="cv-item-title">{{ education.area }}</div>
+          {% assign institution = education.institution | markdownify | remove: '<p>' | remove: '</p>' | strip %}
+          <div class="cv-item-title">{{ education.area }}{% if education.institutionSeparator %}{{ education.institutionSeparator }}{{ institution }}{% endif %}</div>
           <div class="cv-item-date">{% if education.startDate and education.startDate != empty %}{{ education.startDate }} – {% endif %}{{ education.endDate }}</div>
         </div>
         <div class="cv-item-content">
-          <div class="cv-item-subtitle">{{ education.institution | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+          {% unless education.institutionSeparator %}<div class="cv-item-subtitle">{{ institution }}</div>{% endunless %}
           {% for detail in education.details %}
           <div class="cv-item-detail">{{ detail | markdownify }}</div>
           {% endfor %}

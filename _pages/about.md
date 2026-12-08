@@ -6,11 +6,11 @@ redirect_from:
   - /about/
   - /about.html
 ---
-I am a first-year Ph.D. student in the [Laboratory of Advanced Networking and Data Science (LANDS)](https://cs.nju.edu.cn/lands/index.htm) at [Nanjing University](https://www.nju.edu.cn/). I am supervised by Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) and co-advised by Assistant Professor [Meng Li](https://njulimn.github.io/index.html).
+I am a first-year Ph.D. student in the [Laboratory of Advanced Networking and Data Science (LANDS)](https://cs.nju.edu.cn/lands/index.htm) at [Nanjing University](https://www.nju.edu.cn/). I am supervised by Professor [Guihai Chen](https://cs.nju.edu.cn/gchen/) and co-advised by Professor [Haipeng Dai](https://cs.nju.edu.cn/daihp/) & Assistant Professor [Meng Li](https://njulimn.github.io/index.html).
 
 My research lies at the intersection of affective computing, on-device intelligence systems, and large multimodal models for sensing. I have also worked on [learned indexes]({{ '/publication/nali' | relative_url }}).
 
-I received my B.Eng. in Intelligent Science from the [School of Intelligence Science and Technology, Nanjing University](https://is.nju.edu.cn/main.htm) in 2026.6.
+I received my B.CS. in Intelligence Science from the [School of Intelligence Science and Technology, Nanjing University](https://is.nju.edu.cn/main.htm) in 2026.6.
 
 ## Contact
 {: #contact}
@@ -19,10 +19,8 @@ I received my B.Eng. in Intelligent Science from the [School of Intelligence Sci
   <div>
     <h3>Office address</h3>
     <address>
-      Room 624, School of Computer Science<br>
-      Nanjing University<br>
-      163 Xianlin Avenue, Qixia District<br>
-      Nanjing, China
+      Room 624, School of Computer Science, Nanjing University<br>
+      163 Xianlin Avenue, Qixia District, Nanjing, China
     </address>
   </div>
   <div>
