@@ -78,6 +78,32 @@
   }
 }
 
+@include breakpoint($large) {
+  .sidebar--author {
+    $profile-width: 15rem;
+    width: $profile-width;
+    max-width: none;
+    margin-right: 0;
+
+    & + .page,
+    & + .archive {
+      width: calc(100% - #{$profile-width});
+      padding-left: 1rem;
+    }
+
+    .author__bio {
+      white-space: nowrap;
+    }
+
+    @media (max-width: $x-large - 1px) {
+      .author__avatar {
+        width: 15vw;
+        max-width: 175px;
+      }
+    }
+  }
+}
+
 
 /*
    Table of contents
@@ -188,7 +214,7 @@
 }
 .sidebar .author__name {
   font-family: $sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
 }
 
 .sidebar .author__desktop {
@@ -215,7 +241,7 @@
 }
 
 .sidebar .author__bio {
-  font-size: 1.0625rem;
+  font-size: 0.9rem;
 }
 
 .author__bio {
