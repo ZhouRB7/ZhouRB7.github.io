@@ -8,7 +8,11 @@ if (typeof wechatPreview.showModal === "function") {
     wechatPreview.showModal();
   });
 
-  wechatPreview.addEventListener("click", (event) => {
-    if (event.target === wechatPreview) wechatPreview.close();
+  wechatPreview.addEventListener("click", () => wechatPreview.close());
+  wechatPreview.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      wechatPreview.close();
+    }
   });
 }

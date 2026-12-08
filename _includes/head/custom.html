@@ -2,6 +2,39 @@
 
 <!-- start custom head snippets -->
 
+{% if page.url == '/' %}
+<style>
+  html:has(#wechat-preview[open]) { overflow: hidden; }
+  #wechat-preview {
+    position: fixed;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow: hidden;
+  }
+  #wechat-preview::backdrop { background: rgba(0, 0, 0, 0.72); }
+  #wechat-preview img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(100vw - 24px);
+    max-width: min(560px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    outline: 0;
+    cursor: zoom-out;
+  }
+</style>
+{% endif %}
+
 <!-- Support for Academicons -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
 
