@@ -28,7 +28,7 @@ I received my B.Eng. in Intelligent Science from the [School of Intelligence Sci
   <div>
     <h3>WeChat</h3>
     <a href="{{ '/images/wechat.jpg' | relative_url }}">
-      <img class="wechat-qr" src="{{ '/images/wechat.jpg' | relative_url }}" alt="Scan to add Ribben on WeChat, or open the full-size QR code.">
+      <img class="wechat-qr" src="{{ '/images/wechat.jpg' | relative_url }}" width="958" height="1415" alt="Open Ribben’s full-size WeChat contact card to scan the QR code.">
     </a>
   </div>
 </div>

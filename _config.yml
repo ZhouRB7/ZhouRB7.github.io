@@ -25,6 +25,7 @@ author:
   # Biographic information
   avatar           : "profile.jpg"
   name             : "Ruiben Zhou"
+  name_zh          : "周锐奔"
   bio              : "Freshman"
   location         : "Nanjing, Jiangsu, China"
   employer         : "Nanjing University"
