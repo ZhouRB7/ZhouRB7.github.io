@@ -27,6 +27,7 @@ def parse_markdown_cv(md_file):
     
     # Remove YAML front matter
     content = re.sub(r'^---.*?---\s*', '', content, flags=re.DOTALL)
+    content = re.sub(r'{%-?\s*comment\s*-?%}.*?{%-?\s*endcomment\s*-?%}', '', content, flags=re.DOTALL)
     
     # Extract sections
     sections = {}
@@ -165,11 +166,15 @@ def parse_education(education_text):
     # Extract education entries
     entries = re.findall(r'\* (.*?)(?=\n\*|\Z)', education_text, re.DOTALL)
     
+    date_pattern = r'(?:[A-Za-z]+\s+)?\d{4}'
+    education_pattern = re.compile(
+        rf'([^,]+),\s*(.+?),\s*(?:({date_pattern})\s*[-–—]\s*)?'
+        rf'({date_pattern}|present)\b(.*)', re.IGNORECASE
+    )
     for entry in entries:
-        # Parse degree, institution, and year
-        match = re.match(r'([^,]+), ([^,]+), (\d{4})(.*)', entry.strip())
+        match = education_pattern.match(entry.strip())
         if match:
-            degree, institution, year, additional = match.groups()
+            degree, institution, start_date, end_date, additional = match.groups()
             
             # Extract GPA if available
             gpa_match = re.search(r'GPA: ([\d\.]+)', additional)
@@ -179,8 +184,8 @@ def parse_education(education_text):
                 "institution": institution.strip(),
                 "area": degree.strip(),
                 "studyType": "",
-                "startDate": "",
-                "endDate": year.strip(),
+                "startDate": start_date or "",
+                "endDate": end_date,
                 "gpa": gpa,
                 "courses": []
             })
@@ -263,6 +268,8 @@ def parse_publications(pub_dir):
         front_matter_match = re.match(r'^---\s*(.*?)\s*---', content, re.DOTALL)
         if front_matter_match:
             front_matter = yaml.safe_load(front_matter_match.group(1))
+            if front_matter.get('published') is False:
+                continue
             
             # Extract publication details
             pub_entry = {
@@ -368,6 +375,8 @@ def create_cv_json(md_file, config_file, repo_root, output_file):
     """Create a JSON CV from markdown and other repository data."""
     # Parse the markdown CV
     sections = parse_markdown_cv(md_file)
+    research_interests = re.findall(r'^[-*]\s+(.+)$', sections.get('Research Interests', ''), re.MULTILINE)
+    service = re.findall(r'^[-*]\s+(.+)$', sections.get('Service and leadership', ''), re.MULTILINE)
     
     # Parse config file
     config = parse_config(config_file)
@@ -382,7 +391,8 @@ def create_cv_json(md_file, config_file, repo_root, output_file):
         "education": parse_education(sections.get('Education', '')),
         "skills": parse_skills(sections.get('Skills', '')),
         "languages": [],
-        "interests": [],
+        "interests": [{"name": interest} for interest in research_interests],
+        "service": service,
         "references": []
     }
     
@@ -390,10 +400,10 @@ def create_cv_json(md_file, config_file, repo_root, output_file):
     cv_json["publications"] = parse_publications(os.path.join(repo_root, "_publications"))
     
     # Add talks
-    cv_json["presentations"] = parse_talks(os.path.join(repo_root, "_talks"))
+    cv_json["presentations"] = parse_talks(os.path.join(repo_root, "_talks")) if 'Talks' in sections else []
     
     # Add teaching
-    cv_json["teaching"] = parse_teaching(os.path.join(repo_root, "_teaching"))
+    cv_json["teaching"] = parse_teaching(os.path.join(repo_root, "_teaching")) if 'Teaching' in sections else []
     
     # Add portfolio
     cv_json["portfolio"] = parse_portfolio(os.path.join(repo_root, "_portfolio"))
@@ -402,7 +412,7 @@ def create_cv_json(md_file, config_file, repo_root, output_file):
     if 'languages' in config:
         cv_json["languages"] = config.get('languages', [])
     
-    if 'interests' in config:
+    if 'interests' in config and not research_interests:
         cv_json["interests"] = config.get('interests', [])
     
     # Write the JSON to a file
