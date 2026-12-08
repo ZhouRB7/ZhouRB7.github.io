@@ -27,10 +27,20 @@ I received my B.Eng. in Intelligent Science from the [School of Intelligence Sci
   </div>
   <div>
     <h3>WeChat</h3>
-    <a href="{{ '/images/wechat.jpg' | relative_url }}">
+    <a id="wechat-open" href="{{ '/images/wechat.jpg' | relative_url }}" aria-haspopup="dialog" aria-controls="wechat-preview">
       <img class="wechat-qr" src="{{ '/images/wechat.jpg' | relative_url }}" width="958" height="1415" alt="Open Ribben’s full-size WeChat contact card to scan the QR code.">
     </a>
   </div>
 </div>
 
 <img class="contact-illustration" src="{{ '/images/contact-illustration.png' | relative_url }}" width="1768" height="1268" loading="lazy" alt="A white-haired, blindfolded character says, “There is no curse more twisted than love.”">
+
+<dialog id="wechat-preview" aria-label="WeChat contact card">
+  <form method="dialog">
+    <button type="submit" aria-label="Close WeChat preview" autofocus>
+      <img src="{{ '/images/wechat.jpg' | relative_url }}" width="958" height="1415" alt="Ribben’s WeChat contact card and QR code">
+      <span aria-hidden="true">×</span>
+    </button>
+  </form>
+</dialog>
+<script src="{{ '/assets/js/wechat-preview.js' | relative_url }}" defer></script>
